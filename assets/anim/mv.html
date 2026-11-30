@@ -121,7 +121,7 @@ img,video{display:block}
 .s1 .say{align-self:center}
 
 /* 2 그림체 */
-.s2 .row{--w:min(calc((100cqw - 2.4rem) / 3),calc((100cqh - 10.5rem) * 16 / 9));display:flex;gap:1.2rem}
+.s2 .row{--w:min(calc((100cqw - 6.4rem) / 3),calc((100cqh - 10.5rem) * 16 / 9));display:flex;gap:1.2rem}
 .pick{display:flex;flex-direction:column;align-items:center;gap:.6rem;transition:opacity .5s ease,transform .6s var(--pop),filter .5s ease}
 .pick .tile{outline:0 solid var(--accent);transition:outline-width .3s ease,box-shadow .4s ease}
 .pick p{font-size:1.5rem;font-weight:800;text-align:center}
@@ -140,7 +140,8 @@ img,video{display:block}
 .s3 .tile.ch .cap{background:var(--accent)}
 
 /* 4 시험 영상 */
-.s4 .tile,.s6 .tile,.s8 .tile{--w:min(100cqw,calc((100cqh - 4.6rem) * 16 / 9))}
+.s4 .tile,.s6 .tile{--w:min(100cqw,calc((100cqh - 5.4rem) * 16 / 9))}
+.s8 .tile{--w:min(100cqw,calc((100cqh - 6rem) * 16 / 9))}
 .s4 video{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
 .s4.moving video{opacity:1}
 .s4 .chip{transition:background-color .4s ease,color .4s ease,border-color .4s ease}
@@ -463,6 +464,8 @@ img,video{display:block}
       if (p < 1) { id = requestAnimationFrame(tick); rafs.add(id); } else if (done) done();
     };
     id = requestAnimationFrame(tick); rafs.add(id);
+    /* 화면이 가려져 그리기가 멈춘 동안에도 마지막 값은 반드시 맞춰 둔다. */
+    timers.push(setTimeout(() => { if (rafs.has(id)) { cancelAnimationFrame(id); rafs.delete(id); fn(1); if (done) done(); } }, ms + 400));
   }
   function typeInto(doneEl, restEl, text, ms) {
     if (RM || !ms) { doneEl.textContent = text; restEl.textContent = ''; return; }
